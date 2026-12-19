@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="A synthetic-only workspace for testing one interpretable feature against a frozen fire-risk baseline.">
+  <title>PlusOne Lab — synthetic feature research</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="synthetic-banner"><span class="signal-dot" aria-hidden="true"></span><strong>SYNTHETIC WORKSPACE</strong><span>Illustrative data only · no competition data used</span></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="PlusOne Lab home"><span class="brand-mark" aria-hidden="true">+1</span><span>PLUSONE <b>LAB</b></span></a>
+    <a class="header-link" href="#rules">Challenge rules <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">One signal.<br><span>One honest test.</span></h1>
+        <p class="hero-lede">Explore whether one interpretable scalar can add useful information to the frozen 24-variable fire-risk baseline.</p>
+        <div class="challenge-facts" aria-label="Competition facts">
+          <div><span>Prize pool</span><strong>€1,900</strong></div>
+          <div><span>Deadline</span><strong>23 Jan 2027 · 21:59 UTC</strong></div>
+          <a href="#rules">Read the constraints <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="Experiment summary">
+        <div class="note-top"><span class="live-dot"></span> FROZEN BASELINE</div>
+        <p>24 variables</p><div class="baseline-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="plus-row"><span>+</span><b>exactly one scalar</b></div>
+        <div class="note-foot"><span>5-fold cross-validation</span><span>Seed 12345</span></div>
+      </aside>
+    </section>
+
+    <section class="workspace section-block" aria-labelledby="candidate-title">
+      <div class="section-heading"><div><h2 id="candidate-title">Choose one variable to test</h2><p class="section-intro">Selecting another replaces the current choice. Candidates are evaluated alone against the same frozen baseline.</p></div><div class="selection-count" aria-live="polite"><strong id="selection-count">1/1</strong><span>selected</span></div></div>
+      <fieldset class="candidate-fieldset"><legend class="visually-hidden">Select exactly one candidate variable</legend><div class="candidate-list" id="candidate-list"></div></fieldset>
+      <article class="detail-panel" id="detail-panel" aria-live="polite"></article>
+    </section>
+
+    <section class="results-section section-block" aria-labelledby="results-title">
+      <div class="section-heading"><div><h2 id="results-title">Does the extra signal help?</h2><p class="section-intro">Ridge proxy — not HandoffLSTM. Five deterministic folds; preprocessing is learned from each training fold only.</p></div><div class="sample-stamp"><span class="signal-dot"></span> SYNTHETIC · n=1,800</div></div>
+      <div class="results-grid">
+        <div class="table-wrap"><table class="metrics-table"><caption>Baseline and selected candidate metrics on synthetic folds</caption><thead><tr><th scope="col">Model</th><th scope="col">AUPRC <span>↑</span></th><th scope="col">AUC <span>↑</span></th><th scope="col">Brier <span>↓</span></th></tr></thead><tbody id="metrics-body"></tbody></table><p class="table-note">Primary metric: AUPRC. Green delta means improvement; lower Brier is better.</p></div>
+        <figure class="pr-figure"><div class="figure-heading"><figcaption>Precision–recall curve</figcaption><span>synthetic folds</span></div><svg id="pr-chart" viewBox="0 0 520 300" role="img" aria-labelledby="pr-title pr-desc"><title id="pr-title">Precision recall curves</title><desc id="pr-desc">Baseline and plus one precision recall curves from cross-validation on synthetic data.</desc></svg><div class="chart-legend"><span><i class="legend-line baseline-legend"></i>Baseline</span><span><i class="legend-line plus-legend"></i>Baseline + selected</span></div></figure>
+      </div>
+      <div class="ablation-block"><div class="subheading"><h3>Candidate ablation</h3><p>Each row adds that candidate alone. No candidates are combined.</p></div><div class="table-wrap"><table class="ablation-table"><caption>Synthetic AUPRC ranking, each candidate alone</caption><thead><tr><th scope="col">Candidate</th><th scope="col">AUPRC</th><th scope="col">Δ vs baseline</th><th scope="col">Mode</th></tr></thead><tbody id="ablation-body"></tbody></table></div></div>
+    </section>
+
+    <section class="provenance-section section-block" aria-labelledby="provenance-title">
+      <div class="section-heading"><div><h2 id="provenance-title">Provenance before export</h2><p class="section-intro">Use this template to record the real source and alignment decisions when rules are accepted.</p></div><div class="readiness"><div><strong id="readiness-value">0%</strong><span>ready to export</span></div><div class="readiness-track" role="progressbar" aria-label="Leakage checklist readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="readiness-bar"></span></div></div></div>
+      <div class="provenance-layout">
+        <div class="provenance-form"><h3>Source record</h3><div class="form-grid">
+          <label>Source name<input id="source-name" name="source" autocomplete="off"></label><label>Version / vintage<input id="source-version" name="version" autocomplete="off"></label>
+          <label>Spatial / temporal resolution<input id="source-resolution" name="resolution" autocomplete="off"></label><label>License and reuse terms<input id="source-license" name="license" autocomplete="off"></label>
+          <label>Retrieval date<input id="source-date" name="retrievalDate" type="date"></label><label>Temporal / spatial alignment<input id="source-alignment" name="alignment" autocomplete="off"></label>
+          <label class="wide-label">Missing-data rule<input id="source-missing" name="missingDataRule" autocomplete="off"></label>
+        </div></div>
+        <fieldset class="checklist-fieldset"><legend>Leakage and reuse checks</legend><p>Confirm all seven checks and complete every provenance field before creating a variable card.</p><div id="checklist" class="checklist"></div><div class="export-actions"><button class="button button-primary" id="export-json" type="button" disabled>Export JSON</button><button class="button button-secondary" id="export-markdown" type="button" disabled>Export Markdown</button><span id="export-status" role="status"></span></div></fieldset>
+      </div>
+    </section>
+
+    <section class="repro-section section-block" id="rules" aria-labelledby="rules-title">
+      <div class="section-heading"><div><h2 id="rules-title">Keep the experiment auditable</h2></div><p class="section-intro">The notebook skeleton mirrors the frozen training setup and leaves rule-dependent work gated.</p></div>
+      <ul class="repro-list"><li><span class="check-mark" aria-hidden="true">✓</span><span><b>Frozen training recipe</b><small>Seed 12345 · 30 epochs · batch 256 · Adam</small></span><code>lr .004 · wd .0063</code></li><li><span class="check-mark" aria-hidden="true">✓</span><span><b>Single scalar only</b><small>Only input dimension may change; no ensembles or seed averaging.</small></span><code>24 → 25</code></li><li><span class="check-mark" aria-hidden="true">✓</span><span><b>Submission shape</b><small>Competition ID and prediction, exactly 4,107 rows.</small></span><code>2 columns</code></li><li><span class="check-mark pending" aria-hidden="true">·</span><span><b>Rules acceptance</b><small>Real data work remains a TODO until rules are accepted.</small></span><code>GATED</code></li></ul>
+      <p class="rules-note"><strong>Challenge constraints</strong> — one interpretable scalar; frozen preprocessing, splits, seed, and HandoffLSTM; no target-derived features, hidden-label recovery, metadata predictors, blending, or seed averaging. External data must be lawful, documented, and reusable.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">+1</span><span>PLUSONE <b>LAB</b></span></a><p>Synthetic teaching environment. Ridge is a proxy, not HandoffLSTM. No leaderboard claim. No competition data used.</p><span>Build for careful experiments.</span></footer>
+</body>
+</html>

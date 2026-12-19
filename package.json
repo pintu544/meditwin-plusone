@@ -1,0 +1,1 @@
+{"name":"meditwin-plusone","private":true,"type":"module","scripts":{"test":"node --test tests/","build":"node scripts/build.mjs"}}

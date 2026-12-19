@@ -1,0 +1,12 @@
+# TASKS
+- [x] Verify official rules/prize/deadline (19 Dec 2026)
+- [x] src/model.js: candidates, seeded synthetic, ridge, AUC/AUPRC/Brier, CV, exactly-one guard, variable card
+- [x] index.html + src/app.js + src/styles.css: picker, detail, results, PR curve, ablation, leakage gate, provenance, export
+- [x] tests/model.test.js (node:test): determinism, metrics known-values, exactly-one, CV improvement for strong candidate, card shape
+- [x] package.json test/build, scripts/build.mjs, README, LICENSE (Apache-2.0), .gitignore
+- [x] notebooks/mesogeos_plus_one_skeleton.ipynb (no data)
+- [x] npm test + npm run build clean; local serve smoke
+- [x] Deploy personal Vercel (owner verified), HTTP 200 — https://meditwin-plusone.vercel.app
+- [x] GitHub public repo + metadata/topics/homepage verified, PII scan
+- [x] Demo mp4 narrated+captions, synthetic labelled
+- [x] Submission pack + scoring board; parent registration steps (no data before acceptance)
